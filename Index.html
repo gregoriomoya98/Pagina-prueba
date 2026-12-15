@@ -103,6 +103,27 @@
         transition: none;
       }
     }
+
+    /* Hero más compacto: menos aire arriba y abajo, sin tapar el bloque de módulos */
+    .hero {
+      padding-top: 2.2rem;
+    }
+
+    .hero__grid {
+      padding-bottom: 4.4rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero__grid {
+        padding-bottom: 4rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 1.5rem;
+      }
+    }
   </style>
 </head>
 <body data-page="inicio">
