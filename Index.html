@@ -104,7 +104,7 @@
       }
     }
 
-    /* Hero más compacto: menos aire arriba y abajo, sin tapar el bloque de módulos */
+    /* Hero más compacto */
     .hero {
       padding-top: 2.2rem;
     }
@@ -122,6 +122,23 @@
     @media (max-width: 768px) {
       .hero {
         padding-top: 1.5rem;
+      }
+    }
+
+    /* Accesos directos: cuatro tarjetas en una fila */
+    .quick-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (max-width: 1100px) {
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .quick-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -287,7 +304,6 @@
                 <button type="button" class="hero-carousel__dot" data-index="3" aria-label="Imagen 4: Vista arquitectónica del municipio" aria-pressed="false"></button>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -300,20 +316,8 @@
       </div>
     </section>
 
-    <!-- Noticias institucionales administradas desde Freites Digital -->
-    <section class="section" aria-labelledby="noticiasPortalTitulo">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__eyebrow">Actualidad municipal</span>
-          <h2 class="section__title" id="noticiasPortalTitulo">Noticias</h2>
-          <p class="section__subtitle">Información reciente de la gestión y las actividades del municipio.</p>
-        </div>
-        <div id="noticiasPortalGrid" class="cms-grid" aria-live="polite"><p class="cms-empty">Cargando noticias…</p></div>
-      </div>
-    </section>
-
-    <!-- Módulos Principales -->
-    <section class="quick-access" aria-label="Módulos del portal">
+    <!-- Accesos directos -->
+    <section class="quick-access" aria-label="Accesos directos del portal">
       <div class="container">
         <div class="quick-grid">
           <a href="./tramites.html" class="quick-card">
@@ -326,9 +330,9 @@
               </svg>
             </div>
             <div class="quick-card__body">
-              <h2>Módulo de Trámites</h2>
+              <h2>Trámites</h2>
               <p>Buscador, categorías y requisitos detallados para gestiones municipales.</p>
-              <span class="quick-card__link">Abrir módulo →</span>
+              <span class="quick-card__link">Ingresar →</span>
             </div>
           </a>
 
@@ -341,7 +345,7 @@
             <div class="quick-card__body">
               <h2>Atención Ciudadana</h2>
               <p>Canal directo para solicitudes, reportes comunitarios y orientación.</p>
-              <span class="quick-card__link">Abrir módulo →</span>
+              <span class="quick-card__link">Ingresar →</span>
             </div>
           </a>
 
@@ -356,10 +360,37 @@
             <div class="quick-card__body">
               <h2>Gobierno Municipal</h2>
               <p>Direcciones ejecutivas, áreas de gestión y organización institucional.</p>
-              <span class="quick-card__link">Abrir módulo →</span>
+              <span class="quick-card__link">Ingresar →</span>
+            </div>
+          </a>
+
+          <!-- Reemplaza el # por la dirección oficial de SABATRIF -->
+          <a href="#" class="quick-card">
+            <div class="quick-card__icon quick-card__icon--blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <div class="quick-card__body">
+              <h2>Impuestos Municipales</h2>
+              <p>Accede a SABATRIF para consultar y cumplir con los deberes tributarios del Municipio.</p>
+              <span class="quick-card__link">Ingresar →</span>
             </div>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Noticias institucionales administradas desde Freites Digital -->
+    <section class="section" aria-labelledby="noticiasPortalTitulo">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Actualidad municipal</span>
+          <h2 class="section__title" id="noticiasPortalTitulo">Noticias</h2>
+          <p class="section__subtitle">Información reciente de la gestión y las actividades del municipio.</p>
+        </div>
+        <div id="noticiasPortalGrid" class="cms-grid" aria-live="polite"><p class="cms-empty">Cargando noticias…</p></div>
       </div>
     </section>
 

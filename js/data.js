@@ -4,7 +4,7 @@ window.FREITES_DATA = {
       nombre: "Cantaura",
       rol: "Capital Municipal",
       descripcion:
-        "Sede de los poderes públicos municipales, centro comercial, educativo y punto de encuentro histórico y cultural de Freites.",
+        "Sede de los poderes públicos municipales, centro educativo y punto de encuentro histórico y cultural de Freites.",
       vocacion: "Servicios, comercio e industria"
     },
     {
