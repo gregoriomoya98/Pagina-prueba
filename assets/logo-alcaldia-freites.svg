@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Logo Alcaldía Bolivariana de Freites">
+  <rect width="600" height="600" fill="#ffffff" rx="24" />
+  
+  <!-- Vela verde posterior -->
+  <path d="M318 112 C318 82, 338 64, 386 38 L386 286 L318 286 Z" fill="#007D2B" />
+  
+  <!-- Bloque principal azul con estrella -->
+  <path d="M348 112 L428 128 C456 134, 466 150, 466 178 L466 320 L348 320 Z" fill="#00207B" />
+  <polygon points="407,172 415,196 440,196 420,211 428,235 407,220 386,235 394,211 374,196 399,196" fill="#ffffff" />
+  
+  <!-- Cuatro franjas horizontales izquierdas -->
+  <rect x="20" y="192" width="282" height="20" fill="#00207B" />
+  <rect x="20" y="228" width="282" height="20" fill="#00207B" />
+  <rect x="20" y="264" width="282" height="20" fill="#00207B" />
+  <path d="M20 300 L332 300 L332 320 L38 320 C26 320, 20 314, 20 300 Z" fill="#00207B" />
+  
+  <!-- Tres franjas verticales derechas -->
+  <rect x="480" y="192" width="22" height="128" fill="#00207B" />
+  <rect x="516" y="192" width="22" height="128" fill="#00207B" />
+  <path d="M552 192 L560 192 C570 192, 574 198, 574 208 L574 320 L552 320 Z" fill="#00207B" />
+  
+  <!-- Tipografía institucional -->
+  <text x="297" y="380" text-anchor="middle" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Arial Black&#39;, sans-serif" font-weight="800" font-size="44" letter-spacing="1.5" fill="#00207B">
+    ALCALDÍA BOLIVARIANA
+  </text>
+  <text x="297" y="518" text-anchor="middle" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Arial Black&#39;, sans-serif" font-weight="900" font-size="144" letter-spacing="2" fill="#00207B">
+    FREITES
+  </text>
+  
+  <!-- Línea multicolor inferior -->
+  <rect x="20" y="542" width="162" height="6" fill="#E31C25" />
+  <rect x="186" y="542" width="32" height="6" fill="#00207B" />
+  <rect x="222" y="542" width="162" height="6" fill="#007D2B" />
+  <rect x="388" y="542" width="32" height="6" fill="#00207B" />
+  <rect x="424" y="542" width="150" height="6" fill="#F7C600" />
+</svg>

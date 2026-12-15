@@ -1,0 +1,12 @@
+# Dependencias y entornos locales
+node_modules/
+.env
+.env.local
+
+# Caché y archivos de sistema operativo
+.DS_Store
+Thumbs.db
+*.log
+
+# Carpeta interna de Netlify CLI
+.netlify/
