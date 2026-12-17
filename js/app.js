@@ -4,6 +4,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainEl = document.getElementById("contenido-principal");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Escapa texto antes de insertarlo como HTML
+  const esc = (valor) =>
+    String(valor ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
   // Año dinámico en footer
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
@@ -91,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // Módulo Trámites
+  // Módulo Trámites: los datos llegan desde Supabase (js/portal-content.js)
   if (page === "tramites") {
     const tramitesGrid = document.getElementById("tramitesGrid");
     const tramitesEmpty = document.getElementById("tramitesEmpty");
@@ -102,8 +106,24 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeCategory = "todos";
     let searchQuery = "";
 
+    data.tramites = [];
+    data.tramitesCargados = false;
+    data.tramitesError = false;
+
     function renderTramites() {
       if (!tramitesGrid) return;
+
+      if (!data.tramitesCargados) {
+        tramitesEmpty?.classList.add("hidden");
+        tramitesGrid.innerHTML = '<p class="cms-empty">Cargando trámites…</p>';
+        return;
+      }
+
+      if (data.tramitesError) {
+        tramitesEmpty?.classList.add("hidden");
+        tramitesGrid.innerHTML = '<p class="cms-empty">No fue posible cargar los trámites en este momento.</p>';
+        return;
+      }
 
       const filtrados = data.tramites.filter((item) => {
         const matchCat = activeCategory === "todos" || item.categoria === activeCategory;
@@ -124,13 +144,13 @@ document.addEventListener("DOMContentLoaded", () => {
           (t) => `
           <article class="tramite-card">
             <div>
-              <span class="badge">${t.categoria}</span>
-              <h3>${t.titulo}</h3>
-              <p>${t.resumen}</p>
+              <span class="badge">${esc(t.categoria)}</span>
+              <h3>${esc(t.titulo)}</h3>
+              <p>${esc(t.resumen)}</p>
             </div>
             <div class="tramite-card__footer">
-              <span class="tramite-card__time">⏱ ${t.tiempo}</span>
-              <button type="button" class="btn btn--primary btn--sm" data-tramite-id="${t.id}">
+              <span class="tramite-card__time">⏱ ${esc(t.tiempo)}</span>
+              <button type="button" class="btn btn--primary btn--sm" data-tramite-id="${esc(t.id)}">
                 Ver requisitos
               </button>
             </div>
@@ -162,25 +182,43 @@ document.addEventListener("DOMContentLoaded", () => {
       renderTramites();
     });
 
-    renderTramites();
-
     // Modal de detalle de trámite
     const modal = document.getElementById("tramiteModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const closeModalSecondaryBtn = document.getElementById("closeModalSecondaryBtn");
 
+    function llenar(id, valor) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = valor || "No especificado";
+    }
+
+    function mostrarOpcional(bloqueId, valor) {
+      const bloque = document.getElementById(bloqueId);
+      if (bloque) bloque.hidden = !valor;
+    }
+
     function openTramiteModal(tramiteId) {
-      const tramite = data.tramites.find((t) => t.id === tramiteId);
+      const tramite = data.tramites.find((t) => String(t.id) === String(tramiteId));
       if (!tramite || !modal) return;
 
       document.getElementById("modalCategoria").textContent = tramite.categoria;
       document.getElementById("modalTitulo").textContent = tramite.titulo;
       document.getElementById("modalDescripcion").textContent = tramite.resumen;
-      document.getElementById("modalOficina").textContent = tramite.oficina;
-      document.getElementById("modalTiempo").textContent = tramite.tiempo;
+      llenar("modalOficina", tramite.oficina);
+      llenar("modalTiempo", tramite.tiempo);
+      llenar("modalHorario", tramite.horario);
+      llenar("modalCosto", tramite.costo);
+
+      const proc = document.getElementById("modalProcedimiento");
+      if (proc) proc.textContent = tramite.procedimiento || "";
+      mostrarOpcional("modalProcedimientoBloque", tramite.procedimiento);
+
+      const obs = document.getElementById("modalObservaciones");
+      if (obs) obs.textContent = tramite.observaciones || "";
+      mostrarOpcional("modalObservacionesBloque", tramite.observaciones);
 
       const reqList = document.getElementById("modalRequisitos");
-      reqList.innerHTML = tramite.requisitos.map((r) => `<li>${r}</li>`).join("");
+      reqList.innerHTML = (tramite.requisitos || []).map((r) => `<li>${esc(r)}</li>`).join("");
 
       modal.classList.remove("hidden");
       closeModalBtn?.focus();
@@ -209,6 +247,15 @@ document.addEventListener("DOMContentLoaded", () => {
         closeTramiteModal();
       }
     });
+
+    // Cuando portal-content.js termina de consultar Supabase
+    document.addEventListener("tramites:datos", (e) => {
+      data.tramitesCargados = true;
+      data.tramitesError = Boolean(e.detail && e.detail.error);
+      renderTramites();
+    });
+
+    renderTramites();
   }
 
   // Módulo Atención Ciudadana

@@ -136,6 +136,10 @@
       padding: 1.1rem;
     }
 
+    .quick-card--first {
+      order: -1;
+    }
+
     .quick-card__body h2 {
       font-size: 1.05rem;
     }
@@ -143,6 +147,95 @@
     .quick-card__body p {
       font-size: 0.9rem;
       line-height: 1.5;
+    }
+
+    /* Ingresar siempre al final de cada acceso directo */
+    .quick-card {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .quick-card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      align-self: stretch;
+    }
+
+    .quick-card__link,
+    #parroquiasPreviewGrid .parroquia-card__meta {
+      display: block;
+      margin-top: auto;
+      padding-top: 0.6rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #123477;
+    }
+
+    /* Parroquias: al pasar el cursor, la tarjeta muestra su foto con efecto de ola */
+    #parroquiasPreviewGrid .parroquia-card:nth-child(1) { --foto: url("./assets/portada/plaza-bolivar-cantaura.jpg"); }
+    #parroquiasPreviewGrid .parroquia-card:nth-child(2) { --foto: url("./assets/portada/mundo-nuevo.jpg"); }
+    #parroquiasPreviewGrid .parroquia-card:nth-child(3) { --foto: url("./assets/portada/iglesia-santa-rosa.jpg"); }
+    #parroquiasPreviewGrid .parroquia-card:nth-child(4) { --foto: url("./assets/portada/arco-urica.jpg"); }
+
+    #parroquiasPreviewGrid .parroquia-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    #parroquiasPreviewGrid .parroquia-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: var(--foto) center / cover no-repeat;
+      /* Oculta por completo: el borde superior está abajo */
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 1.1s cubic-bezier(0.45, 0, 0.25, 1);
+    }
+
+    #parroquiasPreviewGrid .parroquia-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(0, 20, 79, 0.35), rgba(0, 20, 79, 0.88));
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Al pasar el cursor, la foto se abre de abajo hacia arriba; al salir, se cierra de arriba hacia abajo */
+    #parroquiasPreviewGrid .parroquia-card:hover::before {
+      clip-path: inset(0 0 0 0);
+    }
+
+    #parroquiasPreviewGrid .parroquia-card:hover::after {
+      opacity: 1;
+    }
+
+    #parroquiasPreviewGrid .parroquia-card > * {
+      position: relative;
+      z-index: 1;
+      transition: color 0.4s ease;
+    }
+
+    #parroquiasPreviewGrid .parroquia-card:hover > * {
+      color: #ffffff;
+    }
+
+    /* El tipo de parroquia conserva fondo claro y texto azul en hover */
+    #parroquiasPreviewGrid .parroquia-card:hover .parroquia-card__tag {
+      background: #ffffff;
+      color: #123477;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #parroquiasPreviewGrid .parroquia-card::before {
+        transition: none;
+      }
     }
 
     /* Accesos directos: cuatro tarjetas en una fila */
@@ -263,17 +356,6 @@
               Atención ciudadana
             </a>
           </div>
-
-          <div class="hero__stats" style="grid-template-columns: repeat(2, minmax(0, 1fr));" aria-label="Datos generales del municipio">
-            <div class="stat-item">
-              <span class="stat-item__value">4</span>
-              <span class="stat-item__label">Parroquias</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-item__value">Cantaura</span>
-              <span class="stat-item__label">Capital Municipal</span>
-            </div>
-          </div>
         </div>
 
         <div class="hero__visual">
@@ -309,19 +391,19 @@
               </figure>
               <figure class="hero-carousel__slide" aria-hidden="true">
                 <img
-                  src="https://scontent-atl3-2.xx.fbcdn.net/v/t39.30808-6/484064455_1061572799347599_686272737023047058_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x607&ctp=s1080x607&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=nxS59sJZoXQQ7kNvwGvdZ2j&_nc_oc=AdrL42FS6xZS-0tkAVon9E6r5BFZn5PwyQhAdFkPlPJBu_FNucEi8UyKw57AU4-5jVrEa1tGY6Gg8ybnLfxk_Z-D&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=1k8_3qaxbRZFubi_0vV7OA&_nc_ss=79289&oh=00_AQT65cmRIEFjbO6ydDr_wiLUP9KH5yZ7KCQaYjoH2UoRbw&oe=6B0660D3"
-                  alt="Vista arquitectónica representativa del municipio Freites"
+                  src="./assets/portada/arco-urica.jpg"
+                  alt="Arco de la entrada de Urica"
                   class="hero__image"
                   loading="lazy"
                 />
-                <figcaption class="hero-carousel__caption">Corazón de Anzoátegui</figcaption>
+                <figcaption class="hero-carousel__caption">Arco de la Entrada de Urica</figcaption>
               </figure>
 
               <div class="hero-carousel__controls" role="group" aria-label="Seleccionar imagen de portada">
                 <button type="button" class="hero-carousel__dot is-active" data-index="0" aria-label="Imagen 1: Plaza Bolívar de Cantaura" aria-pressed="true"></button>
                 <button type="button" class="hero-carousel__dot" data-index="1" aria-label="Imagen 2: Iglesia de Santa Rosa" aria-pressed="false"></button>
                 <button type="button" class="hero-carousel__dot" data-index="2" aria-label="Imagen 3: Mundo Nuevo" aria-pressed="false"></button>
-                <button type="button" class="hero-carousel__dot" data-index="3" aria-label="Imagen 4: Vista arquitectónica del municipio" aria-pressed="false"></button>
+                <button type="button" class="hero-carousel__dot" data-index="3" aria-label="Imagen 4: Arco de la Entrada de Urica" aria-pressed="false"></button>
               </div>
             </div>
           </div>
@@ -384,8 +466,7 @@
             </div>
           </a>
 
-          <!-- Reemplaza el # por la dirección oficial de SABATRIF -->
-          <a href="#" class="quick-card">
+          <a href="https://sabatrif.com" target="_blank" rel="noopener" class="quick-card quick-card--first">
             <div class="quick-card__icon quick-card__icon--blue">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="2" y="5" width="20" height="14" rx="2"></rect>
@@ -427,7 +508,7 @@
             </p>
           </div>
           <a href="./municipio.html" class="btn btn--primary">
-            Ver módulo El Municipio →
+            Nuestro municipio →
           </a>
         </div>
 

@@ -1,0 +1,343 @@
+/* ==========================================================
+   Tarjetas de parroquias (compartidas por Inicio y El Municipio)
+   ========================================================== */
+
+.parroquias-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1100px) {
+  .parroquias-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .parroquias-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Foto de fondo por parroquia (orden: Cantaura, Libertador, Santa Rosa, Urica) */
+.parroquias-grid .parroquia-card:nth-child(1) { --foto: url("../assets/portada/plaza-bolivar-cantaura.jpg"); }
+.parroquias-grid .parroquia-card:nth-child(2) { --foto: url("../assets/portada/mundo-nuevo.jpg"); }
+.parroquias-grid .parroquia-card:nth-child(3) { --foto: url("../assets/portada/iglesia-santa-rosa.jpg"); }
+.parroquias-grid .parroquia-card:nth-child(4) { --foto: url("../assets/portada/arco-urica.jpg"); }
+
+.parroquias-grid .parroquia-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.parroquias-grid .parroquia-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--foto) center / cover no-repeat;
+  /* Oculta por completo: el borde superior está abajo */
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.1s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.parroquias-grid .parroquia-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(0, 20, 79, 0.35), rgba(0, 20, 79, 0.88));
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+/* Hover y tarjeta activa: se abre la foto de abajo hacia arriba */
+.parroquias-grid .parroquia-card:hover::before,
+.parroquias-grid .parroquia-card.is-activa::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.parroquias-grid .parroquia-card:hover::after,
+.parroquias-grid .parroquia-card.is-activa::after {
+  opacity: 1;
+}
+
+.parroquias-grid .parroquia-card > * {
+  position: relative;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+.parroquias-grid .parroquia-card:hover > *,
+.parroquias-grid .parroquia-card.is-activa > * {
+  color: #ffffff;
+}
+
+/* El tipo de parroquia conserva fondo claro y texto azul */
+.parroquias-grid .parroquia-card:hover .parroquia-card__tag,
+.parroquias-grid .parroquia-card.is-activa .parroquia-card__tag {
+  background: #ffffff;
+  color: #123477;
+}
+
+/* Vocación con el mismo estilo que "Ingresar" de los accesos directos */
+.parroquias-grid .parroquia-card__meta {
+  display: block;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #123477;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parroquias-grid .parroquia-card::before {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   Modo detalle: la parroquia activa pasa a la izquierda
+   ========================================================== */
+
+.parroquias-wrap.is-focus {
+  display: grid;
+  grid-template-columns: minmax(240px, 270px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.parroquias-wrap.is-focus .parroquias-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.parroquias-grid--interactivo .parroquia-card {
+  cursor: pointer;
+}
+
+.parroquias-grid--interactivo .parroquia-card:focus-visible {
+  outline: 3px solid #f5c400;
+  outline-offset: 3px;
+}
+
+.parroquias-grid .parroquia-card.is-saliendo {
+  opacity: 0;
+  transform: scale(0.94) translateY(8px);
+}
+
+.parroquias-grid .parroquia-card.is-oculta {
+  display: none;
+}
+
+/* En modo detalle la tarjeta no se agranda: mantiene su tamaño */
+.parroquias-wrap.is-focus .parroquia-card:not(.is-saliendo),
+.parroquias-grid .parroquia-card.is-activa {
+  transform: none;
+}
+
+/* Al volver de un detalle, las tarjetas entran con una animación suave */
+.parroquias-grid .parroquia-card.is-entrando {
+  animation: tarjetaEntra 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes tarjetaEntra {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Borde izquierdo de acento en la parroquia activa */
+.parroquias-grid .parroquia-card.is-activa {
+  box-shadow: inset 6px 0 0 #f5c400, 0 10px 26px rgba(15, 35, 65, 0.16);
+}
+
+/* Panel de detalle */
+.parroquia-detalle {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 35, 65, 0.08);
+  padding: 1.6rem;
+  color: #17233b;
+}
+
+.parroquia-detalle[hidden] {
+  display: none;
+}
+
+.parroquia-detalle.is-visible {
+  animation: detalleEntra 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.parroquia-detalle.is-saliendo {
+  animation: detalleSale 0.3s ease both;
+}
+
+@keyframes detalleEntra {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes detalleSale {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(16px); }
+}
+
+.parroquia-detalle__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.parroquia-detalle__tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: #fff7d1;
+  color: #123477;
+}
+
+.parroquia-detalle h3 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 1.5rem;
+  color: #123477;
+}
+
+.parroquia-detalle p {
+  line-height: 1.65;
+  color: #334155;
+  margin: 0 0 0.9rem;
+}
+
+.parroquia-detalle__vocacion {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #123477;
+  margin-bottom: 1.2rem;
+}
+
+.parroquia-detalle__volver {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: #edf2f8;
+  color: #123477;
+  cursor: pointer;
+}
+
+.parroquia-detalle__volver:hover {
+  background: #dfe8f5;
+}
+
+/* Carrusel de fotos */
+.carrusel-parroquia {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 56vh, 560px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1730;
+}
+
+.carrusel-parroquia__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.carrusel-parroquia__slide.is-active {
+  opacity: 1;
+}
+
+.carrusel-parroquia__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carrusel-parroquia__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 20, 79, 0.7);
+  color: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.carrusel-parroquia__btn:hover {
+  background: rgba(0, 20, 79, 0.92);
+}
+
+.carrusel-parroquia__btn--prev { left: 0.6rem; }
+.carrusel-parroquia__btn--next { right: 0.6rem; }
+
+.carrusel-parroquia__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.7rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(0, 20, 79, 0.6);
+}
+
+.carrusel-parroquia__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carrusel-parroquia__dot.is-active {
+  background: #f5c400;
+  border-color: #f5c400;
+}
+
+.carrusel-parroquia.is-unica .carrusel-parroquia__btn,
+.carrusel-parroquia.is-unica .carrusel-parroquia__dots {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .parroquias-wrap.is-focus {
+    grid-template-columns: 1fr;
+  }
+
+  .carrusel-parroquia {
+    height: clamp(260px, 44vh, 400px);
+  }
+}

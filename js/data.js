@@ -9,14 +9,14 @@ window.FREITES_DATA = {
     },
     {
       nombre: "Libertador",
-      rol: "Parroquia",
+      rol: "Parroquia Productiva",
       descripcion:
         "Zona de relevante tradición agrícola, pecuaria y comunitaria con capital en Mundo Nuevo, puerta hacia el norte montañoso.",
       vocacion: "Producción agropecuaria y café"
     },
     {
       nombre: "Santa Rosa",
-      rol: "Parroquia",
+      rol: "Parroquia Cultural",
       descripcion:
         "Comunidad de profundo arraigo cultural y productivo en el eje central del municipio, articulada en comunas activas.",
       vocacion: "Agricultura, ganadería y cultura"

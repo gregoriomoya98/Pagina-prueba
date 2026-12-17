@@ -119,10 +119,11 @@
           <button type="button" class="filter-chip" data-category="Catastro">Catastro e Ingeniería</button>
           <button type="button" class="filter-chip" data-category="Registro">Registro Civil</button>
           <button type="button" class="filter-chip" data-category="Social">Atención Social</button>
+          <button type="button" class="filter-chip" data-category="Otros">Otros</button>
         </div>
 
         <div class="tramites-grid" id="tramitesGrid">
-          <!-- Renderizado dinámico desde js/data.js -->
+          <p class="cms-empty">Cargando trámites…</p>
         </div>
 
         <div class="empty-state hidden" id="tramitesEmpty">
@@ -158,9 +159,25 @@
             <strong>Tiempo estimado:</strong>
             <span id="modalTiempo"></span>
           </div>
+          <div>
+            <strong>Horario:</strong>
+            <span id="modalHorario"></span>
+          </div>
+          <div>
+            <strong>Costo:</strong>
+            <span id="modalCosto"></span>
+          </div>
+        </div>
+        <div id="modalProcedimientoBloque" hidden>
+          <h3>Procedimiento:</h3>
+          <p id="modalProcedimiento" class="modal__desc"></p>
         </div>
         <h3>Requisitos y recaudos necesarios:</h3>
         <ul id="modalRequisitos" class="modal__list"></ul>
+        <div id="modalObservacionesBloque" hidden>
+          <h3>Observaciones:</h3>
+          <p id="modalObservaciones" class="modal__desc"></p>
+        </div>
       </div>
       <div class="modal__footer">
         <button type="button" class="btn btn--outline" id="closeModalSecondaryBtn">Cerrar</button>
@@ -212,7 +229,7 @@
       <div>
         <h3>Sede Institucional</h3>
         <ul class="footer__contact">
-          <li>Palacio Municipal, frente a la Plaza Bolívar de Cantaura, Estado Anzoátegui, Venezuela.</li>
+          <li>Edificio Municipal, frente a la Plaza Bolívar de Cantaura, Estado Anzoátegui, Venezuela.</li>
           <li>Horario: Lunes a Viernes · 8:00 a. m. – 4:00 p. m.</li>
           <li>Parroquias: Cantaura · Libertador · Santa Rosa · Urica</li>
         </ul>
@@ -222,7 +239,7 @@
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <span>© <span id="currentYear"></span> Alcaldía Bolivariana del Municipio General Pedro María Freites.</span>
-        <span>Módulo de Trámites · Fase 1</span>
+        <span>Portal Institucional</span>
       </div>
     </div>
   </footer>
