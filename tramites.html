@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://bkpdpycmiwvfoqahbjmo.supabase.co; connect-src 'self' https://bkpdpycmiwvfoqahbjmo.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta
     name="description"
     content="Guía de trámites, requisitos y tiempos estimados de la Alcaldía Bolivariana de Freites."
@@ -10,12 +11,7 @@
   <title>Trámites y Servicios · Alcaldía Bolivariana de Freites</title>
 
   <link rel="icon" type="image/svg+xml" href="./assets/logo-alcaldia-freites.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="stylesheet" href="./css/fonts.css" />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body data-page="tramites">
@@ -115,7 +111,7 @@
 
         <div class="filter-bar" role="tablist" aria-label="Categorías de trámites" id="filtrosTramites">
           <button type="button" class="filter-chip is-active" data-category="todos">Todos</button>
-          <button type="button" class="filter-chip" data-category="Hacienda">Hacienda y Tributos</button>
+          <button type="button" class="filter-chip" data-category="Tributos municipales">Tributos municipales</button>
           <button type="button" class="filter-chip" data-category="Catastro">Catastro e Ingeniería</button>
           <button type="button" class="filter-chip" data-category="Registro">Registro Civil</button>
           <button type="button" class="filter-chip" data-category="Social">Atención Social</button>

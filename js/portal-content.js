@@ -18,7 +18,7 @@
   var TIEMPO_RECOGIDA = 700;
 
   /* Categorías de trámites: las claves coinciden con los chips de tramites.html */
-  var CATS_TRAMITES = { 1: 'Hacienda', 2: 'Catastro', 3: 'Registro', 4: 'Social', 5: 'Otros' };
+  var CATS_TRAMITES = { 1: 'Tributos municipales', 2: 'Catastro', 3: 'Registro', 4: 'Social', 5: 'Otros' };
 
   var SELECT_NOTICIA = 'select=id,titulo,resumen,contenido,categoria_id,imagen_path,fecha_publicacion';
 
@@ -433,7 +433,7 @@
         '</div>' +
         '<h1 class="noticia-detalle__titulo">' + escapar(n.titulo) + '</h1>' +
         (n.resumen ? '<p class="noticia-detalle__resumen">' + escapar(n.resumen) + '</p>' : '') +
-        (n.imagen_path ? '<img class="noticia-detalle__img" src="' + portadaNoticia(n.imagen_path) + '" alt="" />' : '') +
+        (n.imagen_path ? '<img class="noticia-detalle__img" src="' + portadaNoticia(n.imagen_path) + '" alt="" style="display:block;margin:0 auto 1.6rem;width:auto;height:auto;max-width:100%;max-height:min(340px,40vh);border-radius:16px;object-fit:contain" />' : '') +
         '<div class="noticia-detalle__texto">' + parrafos + '</div>';
     }).catch(function () {
       host.innerHTML = '<p class="cms-empty">No fue posible cargar la noticia en este momento.</p>';
