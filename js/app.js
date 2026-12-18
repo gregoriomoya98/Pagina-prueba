@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Módulo Gobierno Municipal
   const direccionesGrid = document.getElementById("direccionesGrid");
-  if (direccionesGrid && page === "gobierno") {
+  if (direccionesGrid && (page === "gobierno" || page === "municipio")) {
     direccionesGrid.innerHTML = data.direcciones
       .map(
         (d) => `

@@ -240,10 +240,10 @@
 
     /* Accesos directos: cuatro tarjetas en una fila */
     .quick-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 900px) {
       .quick-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -317,9 +317,9 @@
       <nav class="nav" id="mainNav" aria-label="Navegación principal">
         <ul class="nav__list">
           <li><a href="./index.html" class="nav__link is-active">Inicio</a></li>
+          <li><a href="./noticias.html" class="nav__link">Noticias</a></li>
           <li><a href="./municipio.html" class="nav__link">El Municipio</a></li>
           <li><a href="./tramites.html" class="nav__link">Trámites</a></li>
-          <li><a href="./gobierno.html" class="nav__link">Gobierno</a></li>
         </ul>
         <a href="./atencion-ciudadana.html" class="btn btn--primary btn--sm">
           Atención Ciudadana
@@ -451,20 +451,6 @@
             </div>
           </a>
 
-          <a href="./gobierno.html" class="quick-card">
-            <div class="quick-card__icon quick-card__icon--gold">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 21h18"></path>
-                <path d="M5 21V7l8-4v18"></path>
-                <path d="M19 21V11l-6-4"></path>
-              </svg>
-            </div>
-            <div class="quick-card__body">
-              <h2>Gobierno Municipal</h2>
-              <p>Direcciones ejecutivas, áreas de gestión y organización institucional.</p>
-              <span class="quick-card__link">Ingresar →</span>
-            </div>
-          </a>
 
           <a href="https://sabatrif.com" target="_blank" rel="noopener" class="quick-card quick-card--first">
             <div class="quick-card__icon quick-card__icon--blue">
@@ -492,6 +478,9 @@
           <p class="section__subtitle">Información reciente de la gestión y las actividades del municipio.</p>
         </div>
         <div id="noticiasPortalGrid" class="cms-grid" aria-live="polite"><p class="cms-empty">Cargando noticias…</p></div>
+        <div style="margin-top:1.5rem;text-align:center">
+          <a href="./noticias.html" class="btn btn--primary">Ver todas las noticias →</a>
+        </div>
       </div>
     </section>
 
@@ -555,7 +544,6 @@
           <li><a href="./index.html">Inicio</a></li>
           <li><a href="./municipio.html">El Municipio</a></li>
           <li><a href="./tramites.html">Trámites y Servicios</a></li>
-          <li><a href="./gobierno.html">Gobierno Municipal</a></li>
           <li><a href="./atencion-ciudadana.html">Atención Ciudadana</a></li>
         </ul>
       </div>

@@ -129,7 +129,70 @@
       text-align: center;
     }
 
+    /* Gobierno Municipal: perfil del alcalde con foto circular */
+    .alcalde {
+      display: grid;
+      grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .alcalde__foto {
+      margin: 0;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid #ffffff;
+      box-shadow: 0 0 0 3px #f5c400, 0 14px 32px rgba(15, 35, 65, 0.22);
+    }
+
+    .alcalde__foto img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .alcalde__cargo {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #166534;
+      margin-bottom: 0.4rem;
+    }
+
+    .alcalde__nombre {
+      margin: 0 0 0.8rem;
+      font-size: 1.6rem;
+      color: #123477;
+    }
+
+    .alcalde__info p {
+      line-height: 1.7;
+      color: #334155;
+      margin: 0 0 0.8rem;
+    }
+
+    .direcciones-municipio {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
     @media (max-width: 900px) {
+      .alcalde {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .alcalde__foto {
+        width: 220px;
+      }
+
       .historia-inferior {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -196,9 +259,9 @@
       <nav class="nav" id="mainNav" aria-label="Navegación principal">
         <ul class="nav__list">
           <li><a href="./index.html" class="nav__link">Inicio</a></li>
+          <li><a href="./noticias.html" class="nav__link">Noticias</a></li>
           <li><a href="./municipio.html" class="nav__link is-active">El Municipio</a></li>
           <li><a href="./tramites.html" class="nav__link">Trámites</a></li>
-          <li><a href="./gobierno.html" class="nav__link">Gobierno</a></li>
         </ul>
         <a href="./atencion-ciudadana.html" class="btn btn--primary btn--sm">Atención Ciudadana</a>
       </nav>
@@ -298,6 +361,48 @@
       </div>
     </section>
 
+    <!-- Gobierno Municipal: perfil del alcalde y direcciones -->
+    <section class="section seccion-gobierno" aria-labelledby="gobiernoTitulo">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Gobierno Municipal</span>
+          <h2 class="section__title" id="gobiernoTitulo">Alcaldía del Municipio Pedro María Freites</h2>
+        </div>
+
+        <div class="alcalde">
+          <figure class="alcalde__foto">
+            <img
+              src="./assets/gobierno/alcalde-gabriel-hernandez.jpg"
+              alt="Lcdo. Gabriel Hernandez, Alcalde del Municipio Pedro María Freites"
+              width="600"
+              height="600"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="alcalde__info">
+            <span class="alcalde__cargo">Alcalde del Municipio Pedro María Freites</span>
+            <h3 class="alcalde__nombre">Lcdo. Gabriel Hernandez</h3>
+            <p>
+              Nacido el 5 de Octubre de 1994. Cantaurense que ha crecido muy ligado a su gente y a su tierra.
+            </p>
+            <p>
+              Su historia de formación inicia con el recorrido de los espacios del Municipio: dio sus primeros pasos en la U.E. Guevara y Lira, cursó bachillerato en la U.E. Santa Joaquina de Vedruna; se formó como Licenciado en Contaduría Pública en el UPTJAA y vivió la experiencia de ser parte de la Orquesta Sinfónica de Cantaura.
+            </p>
+            <p>
+              Desde joven encontró su vocación de servicio en la Organización Bolivariana Estudiantil y en las filas de la Revolución Bolivariana, un camino que luego lo llevó a ser concejal en 2019 y a presidir la cámara municipal en 2020.
+            </p>
+            <p>
+              En 2025 asumió el reto de convertirse en Alcalde del Municipio, llevando a cabo con esfuerzo su propuesta centrada en impulsar el desarrollo productivo de las cuatro parroquias mediante método, técnica y ciencia, logrando así la construcción del Freites Moderno.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="historia-subtitulo" style="margin-top:2.5rem">Direcciones</h3>
+        <div id="direccionesGrid" class="direcciones-municipio"></div>
+      </div>
+    </section>
+
     <!-- Parroquias: al hacer clic, la parroquia activa se muestra con su detalle y carrusel -->
     <section class="section seccion-parroquias">
       <div class="container">
@@ -354,7 +459,6 @@
           <li><a href="./index.html">Inicio</a></li>
           <li><a href="./municipio.html">El Municipio</a></li>
           <li><a href="./tramites.html">Trámites y Servicios</a></li>
-          <li><a href="./gobierno.html">Gobierno Municipal</a></li>
           <li><a href="./atencion-ciudadana.html">Atención Ciudadana</a></li>
         </ul>
       </div>
